@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spring AI 学习路线图（14 天）</title>
+<style>
+  :root{
+    --bg:#f7f9fb;
+    --card:#ffffff;
+    --ink:#1f2d3d;
+    --muted:#6b7a8d;
+    --line:#e6ebf0;
+    --accent:#2e7d5b;
+    --accent-soft:#e7f3ee;
+    --tag:#eef2f7;
+    --warn:#b8690f;
+    --warn-soft:#fdf3e7;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.65;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:32px 20px 80px;}
+  header h1{font-size:26px;margin:0 0 6px;}
+  header p{color:var(--muted);margin:0;}
+  .meta{margin-top:10px;font-size:13px;color:var(--muted);}
+
+  .progress-box{
+    position:sticky;top:0;z-index:10;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:22px 0 28px;
+    display:flex;align-items:center;gap:14px;box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+  .bar{flex:1;height:10px;background:var(--tag);border-radius:6px;overflow:hidden;}
+  .bar > i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s;}
+  .progress-box b{font-variant-numeric:tabular-nums;color:var(--accent);}
+
+  .notice{
+    background:var(--warn-soft);border:1px solid #f0d9b8;border-radius:10px;
+    padding:12px 16px;margin:0 0 26px;font-size:14px;color:#7a4d12;
+  }
+  .notice b{color:var(--warn);}
+
+  .arch{
+    background:var(--accent-soft);border:1px solid #cfe6dc;border-radius:12px;
+    padding:16px 18px;margin:0 0 30px;font-size:14px;
+  }
+  .arch h3{margin:0 0 8px;font-size:15px;color:var(--accent);}
+  .arch code{background:#fff;padding:1px 6px;border-radius:5px;border:1px solid #cfe6dc;}
+
+  .day{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px;margin-bottom:18px;transition:border-color .2s;
+  }
+  .day.done{border-color:var(--accent);background:linear-gradient(0deg,#fbfdfc,#fff);}
+  .day-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+  .num{
+    flex:none;width:34px;height:34px;border-radius:9px;background:var(--accent);
+    color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px;
+  }
+  .day.done .num{background:#9bbdb0;}
+  .day-head h2{font-size:18px;margin:0;flex:1;}
+  .chk{
+    flex:none;width:22px;height:22px;border:2px solid var(--accent);border-radius:6px;
+    cursor:pointer;display:grid;place-items:center;color:#fff;font-size:14px;user-select:none;
+  }
+  .day.done .chk{background:var(--accent);}
+  .task{margin:10px 0 14px;padding-left:4px;}
+  .task li{margin:3px 0;color:#33414f;}
+  .task b{color:var(--ink);}
+  .res-title{font-size:13px;color:var(--muted);margin:0 0 6px;letter-spacing:.04em;}
+  .res{display:flex;flex-direction:column;gap:8px;}
+  .res a{
+    display:block;text-decoration:none;color:var(--ink);background:var(--tag);
+    border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:14px;
+    transition:background .15s,border-color .15s;
+  }
+  .res a:hover{background:var(--accent-soft);border-color:#cfe6dc;}
+  .res a .src{display:block;font-size:12px;color:var(--muted);margin-top:2px;}
+  .res a .tag-type{
+    display:inline-block;font-size:11px;color:var(--accent);background:var(--accent-soft);
+    border:1px solid #cfe6dc;border-radius:5px;padding:0 6px;margin-right:6px;
+  }
+  .bili-title{font-size:13px;color:#c2567f;margin:14px 0 6px;letter-spacing:.04em;font-weight:600;}
+  .bili{display:flex;flex-direction:column;gap:8px;}
+  .bili a{
+    display:block;text-decoration:none;color:var(--ink);background:#fdeef4;
+    border:1px solid #f6d3e1;border-radius:9px;padding:9px 12px;font-size:14px;
+    transition:background .15s,border-color .15s;
+  }
+  .bili a:hover{background:#fbe0ec;border-color:#f3c3d6;}
+  .bili a .src{display:block;font-size:12px;color:#c2567f;margin-top:2px;}
+  .bili a .tag-bili{
+    display:inline-block;font-size:11px;color:#fff;background:#fb7299;border-radius:5px;
+    padding:0 6px;margin-right:6px;
+  }
+  .tip{font-size:13px;color:var(--muted);margin-top:10px;border-left:3px solid var(--line);padding-left:10px;}
+  footer{margin-top:34px;font-size:13px;color:var(--muted);text-align:center;}
+  .reset{display:inline-block;margin-top:8px;font-size:12px;color:var(--accent);cursor:pointer;text-decoration:underline;}
+  @media print{.progress-box{position:static;}.chk{pointer-events:none;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🐺 Spring AI 14 天学习路线图</h1>
+    <p>面向 Java / Spring Boot 工程师，从零到能独立落地一个带 RAG + 工具 + 记忆的 AI 应用。</p>
+    <div class="meta">基于 Spring AI <b>1.0 GA</b>（2025-05-20 发布，稳定版）。版本基址：<code style="background:#eef2f7;padding:1px 6px;border-radius:5px">/reference/1.0/</code> ｜ 每天含图文资料 + B站视频（标注具体分P）</div>
+  </header>
+
+  <div class="progress-box">
+    <span>学习进度</span>
+    <div class="bar"><i id="barFill"></i></div>
+    <b id="barText">0 / 14</b>
+  </div>
+
+  <div class="notice">
+    <b>前置要求：</b>JDK 17+、Spring Boot 3.3+、Maven/Gradle、一个可联网的 LLM API Key（OpenAI / DeepSeek / 通义千问任选，推荐 DeepSeek 或本地 Ollama 省钱）。
+    官方明确不做"零基础交互式教程"，<b>参考文档是唯一权威信源</b>，建议边看边写代码跑通。
+  </div>
+
+  <div class="arch">
+    <h3>🧠 先建立心智模型：Augmented LLM（增强型大模型）</h3>
+    Spring AI 把"裸模型 API"包成 Spring 风格的组件。记住这条主线，后面所有知识点都挂在它上面：<br>
+    <code>ChatClient</code>（统一对话入口）→ 增强能力：<code>Prompt 模板</code> / <code>Advisors 拦截链</code> / <code>Chat Memory 记忆</code> / <code>Tool Calling 工具</code> / <code>VectorStore + RAG 检索</code> / <code>Observability 可观测</code>。
+    "Spring AI 之于大模型 ≈ Spring Integration 之于远程服务"——把 LLM 当一种特殊的远程服务来声明式调用。
+  </div>
+
+  <!-- Day 1 -->
+  <div class="day" data-day="1">
+    <div class="day-head">
+      <div class="num">1</div>
+      <h2>概览与环境搭建</h2>
+      <div class="chk" onclick="toggle(1)">✓</div>
+    </div>
+    <ul class="task">
+      <li>理解 Spring AI 定位与能解决的问题（连接企业数据/API 与 AI 模型）。</li>
+      <li>用 <b>Spring Initializr</b> 建 Spring Boot 3.3+ 项目，引入 <code>spring-ai-bom</code> + 对应 starter（如 openai）。</li>
+      <li>配好 API Key（走环境变量，<b>绝不硬编码</b>），跑通第一个 "Hello World" 对话。</li>
+    </ul>
+    <p class="res-title">📚 今日图文资料（1-2 篇）</p>
+    <div class="res">
+      <a href="https://spring.io/blog/2025/05/20/spring-ai-1-0-GA-released" target="_blank">
+        <span class="tag-type">官方</span>Spring AI 1.0 GA Released（重点看 "Spring AI 1.0 GA Tour" 段建立整体认知）
+        <span class="src">spring.io/blog · 发布博客</span>
+      </a>
+      <a href="https://devpress.csdn.net/v1/article/detail/153831304" target="_blank">
+        <span class="tag-type">中文</span>零基础上手 Spring AI 1.0 GA：Java 开发者的避坑指南（环境准备 + 四步开发流程）
+        <span class="src">devpress.csdn.net · 实战入门</span>
+      </a>
+    </div>
+    <div class="bili-title">📺 今日 B站视频（挑 1 个看）</div>
+    <div class="bili">
+      <a href="https://www.bilibili.com/video/BV1X27GznEsf/" target="_blank">
+        <span class="tag-bili">B站</span>【SpringAI教程】零基础全套教程 → P01 课程介绍 / P02 技术概述 / P03 快速入门（先看整体脉络）
+        <span class="src">BV1X27GznEsf · UP主 全套教程</span>
+      </a>
+      <a href="https://www.bilibili.com/video/BV1GfyGBqEm6/" target="_blank">
+        <span class="tag-bili">B站</span>最全最细 Spring AI 入门到实战 → P2 springAi特性VS Langchain4j / P4 快速开始-接入DeepSeek（直接动手）
+        <span class="src">BV1GfyGBqEm6 · 84集全集</span>
+      </a>
+    </div>
+    <div class="tip">💡 用 BOM 统一管理版本，避免依赖冲突；先跑通再纠结细节。</div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="day" data-day="2">
+    <div class="day-head">
+      <div class="num">2</div>
+      <h2>ChatClient 核心 API 与对话</h2>
+      <div class="chk" onclick="toggle(2)">✓</div>
+    </div>
+    <ul class="task">
+      <li>掌握 <code>ChatClient</code> 的 builder 模式：<code>.builder(model).defaultSystem(...).build()</code>。</li>
+      <li>学会 <code>prompt()</code> → <code>user()/system()</code> 角色预设 → <code>call()</code> 同步 / <code>stream()</code> 流式。</li>
+      <li>理解 <b>ChatClient vs ChatModel</b> 的区别（高层 fluent API vs 底层接口）。</li>
+    </ul>
+    <p class="res-title">📚 今日图文资料</p>
+    <div class="res">
+      <a href="https://docs.spring.io/spring-ai/reference/1.0/api/chatclient.html" target="_blank">
+        <span class="tag-type">官方</span>Reference · Chat Client API（创建、Fluent API、响应处理、配置）
+        <span class="src">docs.spring.io · 参考文档</span>
+      </a>
+      <a href="https://blog.csdn.net/sniper_fandc/article/details/154754495" target="_blank">
+        <span class="tag-type">中文</span>一系列带你学会 Spring AI（3.1 ChatClient：基本使用/角色预设/流式/日志）
+        <span class="src">blog.csdn.net · 系列教程</span>
+      </a>
+    </div>
+    <div class="bili-title">📺 今日 B站视频（挑 1 个看）</div>
+    <div class="bili">
+      <a href="https://www.bilibili.com/video/BV1X27GznEsf/" target="_blank">
+        <span class="tag-bili">B站</span>零基础全套教程 → P04 ChatClient简单对话 / P05 角色预设 / P06 流式响应
+        <span class="src">BV1X27GznEsf · 第4-6集</span>
+      </a>
+      <a href="https://www.bilibili.com/video/BV1GfyGBqEm6/" target="_blank">
+        <span class="tag-bili">B站</span>最全最细课程 → P15 ChatClient快速使用 / P16 ChatClient多个模型如何选择
+        <span class="src">BV1GfyGBqEm6 · 第15-16集</span>
+      </a>
+    </div>
+    <div class="tip">💡 ChatClient 用法刻意贴近 WebClient/RestClient，有 Spring 经验上手很快。</div>
+  </div>
+
+  <!-- Day 3 -->
+  <div class="day" data-day="3">
+    <div class="day-head">
+      <div class="num">3</div>
+      <h2>Prompt 与 PromptTemplate</h2>
+      <div class="chk" onclick="toggle(3)">✓</div>
+    </div>
+    <ul class="task">
+      <li>理解 Prompt 工程的重要性——"你传给模型的东西"决定输出质量。</li>
+      <li>用 <code>PromptTemplate</code> / <code>@PromptTemplate</code> 参数化模板（<code>{question}</code>）。</li>
+      <li>练习角色设定 + 输出约束（明确要 JSON/代码块），<b>防 Prompt 注入</b>。</li>
+    </ul>
+    <p class="res-title">📚 今日图文资料</p>
+    <div class="res">
+      <a href="https://docs.spring.io/spring-ai/reference/1.0/api/chatclient.html" target="_blank">
+        <span class="tag-type">官方</span>Reference · ChatClient API（Prompt 与 PromptTemplate 相关章节）
+        <span class="src">docs.spring.io · 参考文档</span>
+      </a>
+      <a href="https://blog.csdn.net/qq_43776514/article/details/158180346" target="_blank">
+        <span class="tag-type">中文</span>Spring AI 学习指南：从入门到实践（@PromptTemplate 管理提示词）
+        <span class="src">blog.csdn.net · 学习指南</span>
+      </a>
+    </div>
+    <div class="bili-title">📺 今日 B站视频（挑 1 个看）</div>
+    <div class="bili">
+      <a href="https://www.bilibili.com/video/BV1GfyGBqEm6/" target="_blank">
+        <span class="tag-bili">B站</span>最全最细课程 → P18 提示词和系统提示词 / P19 提示词模版 / P21 最佳设置经验
+        <span class="src">BV1GfyGBqEm6 · 第18-19/21集</span>
+      </a>
+      <a href="https://space.bilibili.com/359351574/channel/collectiondetail" target="_blank">
+        <span class="tag-bili">B站</span>IT老齐《Spring AI 实战》合集 → "通过预置提示词保障输出口吻一致"
+        <span class="src">space.bilibili.com/359351574 · IT老齐</span>
+      </a>
+    </div>
+    <div class="tip">💡 提示词集中用模板管理，可维护性远高于在 Controller 里拼接字符串。</div>
+  </div>
+
+  <!-- Day 4 -->
+  <div class="day" data-day="4">
+    <div class="day-head">
+      <div class="num">4</div>
+      <h2>多模型接入（OpenAI / Ollama / 国产模型）</h2>
+      <div class="chk" onclick="toggle(4)">✓</div>
+    </div>
+    <ul class="task">
+      <li>用 OpenAI starter 跑通；再用 <b>本地 Ollama</b> 跑通（零配置、免费用，推荐日常练习）。</li>
+      <li>接入 <b>DeepSeek / 通义千问</b> 等国产模型（OpenAI 兼容协议）。</li>
+      <li>体会 provider 抽象：换模型基本只改配置，业务代码不动。</li>
+    </ul>
+    <p class="res-title">📚 今日图文资料</p>
+    <div class="res">
+      <a href="https://blog.csdn.net/sniper_fandc/article/details/154754495" target="_blank">
+        <span class="tag-type">中文</span>一系列带你学会 Spring AI（2. 接入 DeepSeek / 4. Spring AI Alibaba 多模态）
+        <span class="src">blog.csdn.net · 系列教程</span>
+      </a>
+      <a href="https://github.com/spring-ai-community/awesome-spring-ai" target="_blank">
+        <span class="tag-type">社区</span>Awesome Spring AI（官方维护的示例大全：Ollama / 各 provider / RAG / 多模型）
+        <span class="src">github.com · 示例集合</span>
+      </a>
+    </div>
+    <div class="bili-title">📺 今日 B站视频（挑 1 个看）</div>
+    <div class="bili">
+      <a href="https://www.bilibili.com/video/BV1GfyGBqEm6/" target="_blank">
+        <span class="tag-bili">B站</span>最全最细课程 → P4 接入DeepSeek / P11 Ollama接入 / P14 ollama多模态(图像识别)
+        <span class="src">BV1GfyGBqEm6 · 第4/11/14集</span>
+      </a>
+      <a href="https://www.bilibili.com/video/BV1X27GznEsf/" target="_blank">
+        <span class="tag-bili">B站</span>零基础全套教程 → P10 调用Ollama-下载安装 / P11 代码实现
+        <span class="src">BV1X27GznEsf · 第10-11集</span>
+      </a>
+    </div>
+    <div class="tip">💡 本地 Ollama + qwen2.5 / llama3 即可离线练手，不花一分钱。</div>
+  </div>
+
+  <!-- Day 5 -->
+  <div class="day" data-day="5">
+    <div class="day-head">
+      <div class="num">5</div>
+      <h2>结构化输出 Structured Output</h2>
+      <div class="chk" onclick="toggle(5)">✓</div>
+    </div>
+    <ul class="task">
+      <li>把 LLM 的 JSON 输出直接映射成 Java <b>POJO / 实体类</b>。</li>
+      <li>使用 <code>.entity(MyClass.class)</code> 与 <code>BeanOutputConverter</code>。</li>
+      <li>处理解析失败：必要时加 schema 约束或回退重试。</li>
+    </ul>
+    <p class="res-title">📚 今日图文资料</p>
+    <div class="res">
+      <a href="https://docs.spring.io/spring-ai/reference/1.0/api/structured-output-converter.html" target="_blank">
+        <span class="tag-type">官方</span>Reference · Structured Output Converter（AI 输出 → POJO 映射）
+        <span class="src">docs.spring.io · 参考文档</span>
+      </a>
+      <a href="https://blog.csdn.net/sniper_fandc/article/details/154754495" target="_blank">
+        <span class="tag-type">中文</span>一系列带你学会 Spring AI（3.1.3 结构化输出小节）
+        <span class="src">blog.csdn.net · 系列教程</span>
+      </a>
+    </div>
+    <div class="bili-title">📺 今日 B站视频（挑 1 个看）</div>
+    <div class="bili">
+      <a href="https://www.bilibili.com/video/BV1GfyGBqEm6/" target="_blank">
+        <span class="tag-bili">B站</span>最全最细课程 → P33 结构化输出实现投诉客服和地址解析 / P34 格式化输出原理
+        <span class="src">BV1GfyGBqEm6 · 第33-34集</span>
+      </a>
+      <a href="https://space.bilibili.com/359351574/channel/collectiondetail" target="_blank">
+        <span class="tag-bili">B站</span>IT老齐《Spring AI 实战》合集 → "结构化输出实现精准的信息提取"
+        <span class="src">space.bilibili.com/359351574 · IT老齐</span>
+      </a>
+    </div>
+    <div class="tip">💡 结构化输出是"让 AI 进业务流程"的关键一步，必须吃透。</div>
+  </div>
+
+  <!-- Day 6 -->
+  <div class="day" data-day="6">
+    <div class="day-head">
+      <div class="num">6</div>
+      <h2>流式输出与多模态</h2>
+      <div class="chk" onclick="toggle(6)">✓</div>
+    </div>
+    <ul class="task">
+      <li>用 <code>Flux&lt;String&gt;</code> 实现流式返回，前端配合 <b>SSE</b> 逐字显示。</li>
+      <li>多模态：给模型传图片 / 音频输入（如 <code>Media</code> 资源）。</li>
+      <li>了解文生图 <code>ImageClient</code> 的基本用法。</li>
+    </ul>
+    <p class="res-title">📚 今日图文资料</p>
+    <div class="res">
+      <a href="https://docs.spring.io/spring-ai/reference/1.0/api/chatmodel.html" target="_blank">
+        <span class="tag-type">官方</span>Reference · Chat Model API（多模态输入 / 流式调用）
+        <span class="src">docs.spring.io · 参考文档</span>
+      </a>
+      <a href="https://docs.spring.io/spring-ai/reference/1.0/api/imageclient.html" target="_blank">
+        <span class="tag-type">官方</span>Reference · Image Client API（文生图 / 多模态）
+        <span class="src">docs.spring.io · 参考文档</span>
+      </a>
+    </div>
+    <div class="bili-title">📺 今日 B站视频（挑 1 个看）</div>
+    <div class="bili">
+      <a href="https://www.bilibili.com/video/BV1GfyGBqEm6/" target="_blank">
+        <span class="tag-bili">B站</span>最全最细课程 → P5 流式相应 / P14 ollama多模态(图像识别)
+        <span class="src">BV1GfyGBqEm6 · 第5/14集</span>
+      </a>
+      <a href="https://space.bilibili.com/359351574/channel/collectiondetail" target="_blank">
+        <span class="tag-bili">B站</span>IT老齐《Spring AI 实战》合集 → "结合SSE实现打字机流式输出"
+        <span class="src">space.bilibili.com/359351574 · IT老齐</span>
+      </a>
+    </div>
+    <div class="tip">💡 流式体验对聊天类应用很重要；SSE 是后端推流最省事的方式。</div>
+  </div>
+
+  <!-- Day 7 -->
+  <div class="day" data-day="7">
+    <div class="day-head">
+      <div class="num">7</div>
+      <h2>函数调用 / 工具 Tool Calling</h2>
+      <div class="chk" onclick="toggle(7)">✓</div>
+    </div>
+    <ul class="task">
+      <li>用 <code>@Tool</code> 注解把外部能力（查天气、查 DB、调 HTTP）暴露给模型。</li>
+      <li>理解 <code>ToolCallback</code> 与 JSON Schema 自动生成机制。</li>
+      <li>体会"模型自己决定何时调用工具"的 Agent 雏形。</li>
+    </ul>
+    <p class="res-title">📚 今日图文资料</p>
+    <div class="res">
+      <a href="https://docs.spring.io/spring-ai/reference/1.0/api/tools.html" target="_blank">
+        <span class="tag-type">官方</span>Reference · Tools / Function Calling（核心机制）
+        <span class="src">docs.spring.io · 参考文档</span>
+      </a>
+      <a href="https://blog.csdn.net/polanpan/article/details/149587142" target="_blank">
+        <span class="tag-type">中文</span>Spring AI 10 分钟全面了解（含 Agent / Workflow 工作流模式）
+        <span class="src">blog.csdn.net · 概览 + 进阶</span>
+      </a>
+    </div>
+    <div class="bili-title">📺 今日 B站视频（挑 1 个看）</div>
+    <div class="bili">
+      <a href="https://www.bilibili.com/video/BV1GfyGBqEm6/" target="_blank">
+        <span class="tag-bili">B站</span>最全最细课程 → P36 Tools实现票务助手退票 / P37 Tools原理详解
+        <span class="src">BV1GfyGBqEm6 · 第36-37集</span>
+      </a>
+      <a href="https://www.bilibili.com/video/BV1vmHzzgETj/" target="_blank">
+        <span class="tag-bili">B站</span>Spring AI Alibaba 实战 → P34-P36 Function Calling（天气/商品/订单）
+        <span class="src">BV1vmHzzgETj · 第34-36集</span>
+      </a>
+    </div>
+    <div class="tip">💡 工具调用是 AI 从"聊天"走向"干活"的分水岭。</div>
+  </div>
+
+  <!-- Day 8 -->
+  <div class="day" data-day="8">
+    <div class="day-head">
+      <div class="num">8</div>
+      <h2>Advisors 机制（1.0 核心）</h2>
+      <div class="chk" onclick="toggle(8)">✓</div>
+    </div>
+    <ul class="task">
+      <li>理解 <b>Advisor 拦截链</b>：在请求前后注入/改写数据（类似 AOP）。</li>
+      <li>用内置 Advisor：日志 <code>SimpleLoggerAdvisor</code>、重试、Re-reading、<code>QuestionAnswerAdvisor</code>。</li>
+      <li>尝试自定义一个 <code>CallAroundAdvisor</code>（如敏感词过滤 / 限流）。</li>
+    </ul>
+    <p class="res-title">📚 今日图文资料</p>
+    <div class="res">
+      <a href="https://docs.spring.io/spring-ai/reference/1.0/api/advisors.html" target="_blank">
+        <span class="tag-type">官方</span>Reference · Advisors API（拦截链与内置/自定义 Advisor）
+        <span class="src">docs.spring.io · 参考文档</span>
+      </a>
+      <a href="https://spring.io/blog/2025/05/20/spring-ai-1-0-GA-released" target="_blank">
+        <span class="tag-type">官方</span>Spring AI 1.0 GA 发布博客（Advisors 与 Augmented LLM 段）
+        <span class="src">spring.io/blog · 发布博客</span>
+      </a>
+    </div>
+    <div class="bili-title">📺 今日 B站视频（挑 1 个看）</div>
+    <div class="bili">
+      <a href="https://www.bilibili.com/video/BV1GfyGBqEm6/" target="_blank">
+        <span class="tag-bili">B站</span>最全最细课程 → P22 Advisor对话拦截-日志记录 / P23 敏感词拦截 / P24 自定义拦截器重读
+        <span class="src">BV1GfyGBqEm6 · 第22-24集</span>
+      </a>
+    </div>
+    <div class="tip">💡 Advisor 是 Spring AI 工程化能力的灵魂，生产可用全靠它。</div>
+  </div>
+
+  <!-- Day 9 -->
+  <div class="day" data-day="9">
+    <div class="day-head">
+      <div class="num">9</div>
+      <h2>对话记忆 Chat Memory</h2>
+      <div class="chk" onclick="toggle(9)">✓</div>
+    </div>
+    <ul class="task">
+      <li>实现多轮会话：理解 <code>Message</code> 类型（system/user/assistant/tool）。</li>
+      <li>用 <code>ChatMemory</code>（<code>InMemoryChatMemory</code> / JDBC / Cassandra）持久化上下文。</li>
+      <li>把 Memory 接到 Advisor（如 <code>MessageChatMemoryAdvisor</code>）形成连贯对话。</li>
+    </ul>
+    <p class="res-title">📚 今日图文资料</p>
+    <div class="res">
+      <a href="https://docs.spring.io/spring-ai/reference/1.0/api/chatclient.html#_chat_memory" target="_blank">
+        <span class="tag-type">官方</span>Reference · ChatClient API → Chat Memory 章节
+        <span class="src">docs.spring.io · 参考文档</span>
+      </a>
+      <a href="https://blog.csdn.net/sniper_fandc/article/details/154754495" target="_blank">
+        <span class="tag-type">中文</span>一系列带你学会 Spring AI（对话日志 / 记忆相关小节）
+        <span class="src">blog.csdn.net · 系列教程</span>
+      </a>
+    </div>
+    <div class="bili-title">📺 今日 B站视频（挑 1 个看）</div>
+    <div class="bili">
+      <a href="https://www.bilibili.com/video/BV1GfyGBqEm6/" target="_blank">
+        <span class="tag-bili">B站</span>最全最细课程 → P26 多轮对话实现记忆 / P30 数据库存储记忆 / P31 redis存储记忆
+        <span class="src">BV1GfyGBqEm6 · 第26/30/31集</span>
+      </a>
+      <a href="https://www.bilibili.com/video/BV1vmHzzgETj/" target="_blank">
+        <span class="tag-bili">B站</span>Spring AI Alibaba 实战 → P12-P14 让大模型具有对话记忆（内存/Redis）
+        <span class="src">BV1vmHzzgETj · 第12-14集</span>
+      </a>
+    </div>
+    <div class="tip">💡 多轮记忆 + Advisor 组合，是做"有状态 AI 助手"的标准套路。</div>
+  </div>
+
+  <!-- Day 10 -->
+  <div class="day" data-day="10">
+    <div class="day-head">
+      <div class="num">10</div>
+      <h2>RAG 基础：文档加载与切片（ETL）</h2>
+      <div class="chk" onclick="toggle(10)">✓</div>
+    </div>
+    <ul class="task">
+      <li>理解 RAG 全流程：加载文档 → 分块 → 向量化 → 入库。</li>
+      <li>用 <code>DocumentReader</code> 读 PDF/Markdown/HTML。</li>
+      <li>用 <code>TokenTextSplitter</code> 等切分器控制块大小与重叠。</li>
+    </ul>
+    <p class="res-title">📚 今日图文资料</p>
+    <div class="res">
+      <a href="https://docs.spring.io/spring-ai/reference/1.0/api/etl-pipeline.html" target="_blank">
+        <span class="tag-type">官方</span>Reference · ETL Pipeline（DocumentReader / TextSplitter）
+        <span class="src">docs.spring.io · 参考文档</span>
+      </a>
+      <a href="https://blog.csdn.net/qq_43776514/article/details/158180346" target="_blank">
+        <span class="tag-type">中文</span>Spring AI 学习指南：RAG 实战段（加载→分块→Embedding→存储）
+        <span class="src">blog.csdn.net · 学习指南</span>
+      </a>
+    </div>
+    <div class="bili-title">📺 今日 B站视频（挑 1 个看）</div>
+    <div class="bili">
+      <a href="https://www.bilibili.com/video/BV1GfyGBqEm6/" target="_blank">
+        <span class="tag-bili">B站</span>最全最细课程 → P63 文本读取器 / P64 markdown·pdf读取器 / P65 文档分隔器 / P66 中文符号分割器
+        <span class="src">BV1GfyGBqEm6 · 第63-66集</span>
+      </a>
+      <a href="https://www.bilibili.com/video/BV1WDgwzpEFv/" target="_blank">
+        <span class="tag-bili">B站</span>基于 Spring AI 的 RAG 系统全流程开发（文档读取/分隔 + 手写RAG）
+        <span class="src">BV1WDgwzpEFv · RAG 专讲</span>
+      </a>
+    </div>
+    <div class="tip">💡 切块策略直接影响检索质量，块太大/太小都不行，要动手调。</div>
+  </div>
+
+  <!-- Day 11 -->
+  <div class="day" data-day="11">
+    <div class="day-head">
+      <div class="num">11</div>
+      <h2>VectorStore 向量库接入</h2>
+      <div class="chk" onclick="toggle(11)">✓</div>
+    </div>
+    <ul class="task">
+      <li>理解 <code>EmbeddingClient</code> + <code>VectorStore</code> 抽象。</li>
+      <li>接入一种向量库：<b>PgVector / Redis / Milvus / Chroma</b> 任选。</li>
+      <li>练习 <code>similaritySearch</code> 与元数据过滤（类 SQL 语法）。</li>
+    </ul>
+    <p class="res-title">📚 今日图文资料</p>
+    <div class="res">
+      <a href="https://docs.spring.io/spring-ai/reference/1.0/api/vectordbs.html" target="_blank">
+        <span class="tag-type">官方</span>Reference · VectorStore（20+ 向量库，PGVector/Redis/Milvus…）
+        <span class="src">docs.spring.io · 参考文档</span>
+      </a>
+      <a href="https://github.com/spring-ai-community/awesome-spring-ai" target="_blank">
+        <span class="tag-type">社区</span>Awesome Spring AI（各向量库的完整接入示例）
+        <span class="src">github.com · 示例集合</span>
+      </a>
+    </div>
+    <div class="bili-title">📺 今日 B站视频（挑 1 个看）</div>
+    <div class="bili">
+      <a href="https://www.bilibili.com/video/BV1GfyGBqEm6/" target="_blank">
+        <span class="tag-bili">B站</span>最全最细课程 → P58 向量介绍 / P59 文本向量化 / P60 向量数据库介绍 / P61 向量数据库使用
+        <span class="src">BV1GfyGBqEm6 · 第58-61集</span>
+      </a>
+      <a href="https://www.bilibili.com/video/BV1vmHzzgETj/" target="_blank">
+        <span class="tag-bili">B站</span>Spring AI Alibaba 实战 → P28-P31 什么是RAG / 向量化 / Spring AI Alibaba实现RAG
+        <span class="src">BV1vmHzzgETj · 第28-31集</span>
+      </a>
+    </div>
+    <div class="tip">💡 练手首选 PgVector（Postgres 顺手）或 Chroma（轻量）；生产再上 Milvus。</div>
+  </div>
+
+  <!-- Day 12 -->
+  <div class="day" data-day="12">
+    <div class="day-head">
+      <div class="num">12</div>
+      <h2>完整 RAG 检索问答实现</h2>
+      <div class="chk" onclick="toggle(12)">✓</div>
+    </div>
+    <ul class="task">
+      <li>串起全链路：提问 → Embedding → 检索 TopK → 拼上下文+Prompt → LLM 生成。</li>
+      <li>用 <code>RetrievalAugmentor</code> / <code>QuestionAnswerAdvisor</code> 简化流程。</li>
+      <li>加<b>重排序</b>与元数据过滤提升准确率。</li>
+    </ul>
+    <p class="res-title">📚 今日图文资料</p>
+    <div class="res">
+      <a href="https://docs.spring.io/spring-ai/reference/1.0/api/chatclient.html#_retrieval_augmented_generation" target="_blank">
+        <span class="tag-type">官方</span>Reference · ChatClient API → Retrieval Augmented Generation 章节
+        <span class="src">docs.spring.io · 参考文档</span>
+      </a>
+      <a href="https://blog.csdn.net/qq_43776514/article/details/158180346" target="_blank">
+        <span class="tag-type">中文</span>Spring AI 学习指南：构建简易 RAG 应用段
+        <span class="src">blog.csdn.net · 学习指南</span>
+      </a>
+    </div>
+    <div class="bili-title">📺 今日 B站视频（挑 1 个看）</div>
+    <div class="bili">
+      <a href="https://www.bilibili.com/video/BV1GfyGBqEm6/" target="_blank">
+        <span class="tag-bili">B站</span>最全最细课程 → P57 RAG介绍 / P62 相似性检索增强 / P76 RAG实战航空客服 / P77 幻觉评估
+        <span class="src">BV1GfyGBqEm6 · 第57/62/76-77集</span>
+      </a>
+      <a href="https://www.bilibili.com/video/BV1HuZcBEEyi/" target="_blank">
+        <span class="tag-bili">B站</span>企业级 RAG 知识库系统实战（手搓简历优化/知识库项目）
+        <span class="src">BV1HuZcBEEyi · RAG 项目级</span>
+      </a>
+    </div>
+    <div class="tip">💡 这是"问答你的文档"这类需求的核心，务必动手跑通一个最小例子。</div>
+  </div>
+
+  <!-- Day 13 -->
+  <div class="day" data-day="13">
+    <div class="day-head">
+      <div class="num">13</div>
+      <h2>MCP 模型上下文协议</h2>
+      <div class="chk" onclick="toggle(13)">✓</div>
+    </div>
+    <ul class="task">
+      <li>理解 <b>MCP</b>：把外部工具/资源标准化，让 AI "连接一切"。</li>
+      <li>用 <code>@McpTool</code> 注解构建 MCP <b>Server</b>（暴露工具）。</li>
+      <li>用 starter 构建 MCP <b>Client</b>，让 ChatClient 自动获得这些工具。</li>
+    </ul>
+    <p class="res-title">📚 今日图文资料</p>
+    <div class="res">
+      <a href="https://docs.spring.io/spring-ai/reference/2.0-SNAPSHOT/guides/getting-started-mcp.html" target="_blank">
+        <span class="tag-type">官方</span>Getting Started with MCP（@McpTool 构建 Server/Client，含教程+源码链接）
+        <span class="src">docs.spring.io · 指南（2.0 快照）</span>
+      </a>
+      <a href="https://blog.csdn.net/polanpan/article/details/149587142" target="_blank">
+        <span class="tag-type">中文</span>Spring AI 10 分钟全面了解（MCP 概念与生态定位）
+        <span class="src">blog.csdn.net · 概览</span>
+      </a>
+    </div>
+    <div class="bili-title">📺 今日 B站视频（挑 1 个看）</div>
+    <div class="bili">
+      <a href="https://www.bilibili.com/video/BV1GfyGBqEm6/" target="_blank">
+        <span class="tag-bili">B站</span>最全最细课程 → P49 MCP / P50 三种传输方式 / P51-P54 MCP使用（client/STDIO/SSE）
+        <span class="src">BV1GfyGBqEm6 · 第49-54集</span>
+      </a>
+      <a href="https://www.bilibili.com/video/BV1i9Z8YhEja/" target="_blank">
+        <span class="tag-bili">B站</span>鱼皮 SpringAI+RAG+MCP 全栈 AI 超级智能体实战（MCP 章节）
+        <span class="src">BV1i9Z8YhEja · 全栈实战</span>
+      </a>
+    </div>
+    <div class="tip">💡 MCP 是当前最热的方向（Spring 团队是 Java SDK 主要贡献者），值得提前布局。</div>
+  </div>
+
+  <!-- Day 14 -->
+  <div class="day" data-day="14">
+    <div class="day-head">
+      <div class="num">14</div>
+      <h2>可观测性 / 评估 / 综合实战</h2>
+      <div class="chk" onclick="toggle(14)">✓</div>
+    </div>
+    <ul class="task">
+      <li>用 <b>Micrometer</b> 埋点：token 用量、响应延迟、fallback 率。</li>
+      <li>用 <b>Evaluation API</b> 评估回答质量、防幻觉（结合 testing 工具）。</li>
+      <li>整合前面所学，做一个小项目（如带 RAG + 工具 + 记忆的客服助手）。</li>
+    </ul>
+    <p class="res-title">📚 今日图文资料</p>
+    <div class="res">
+      <a href="https://docs.spring.io/spring-ai/reference/1.0/observability/index.html" target="_blank">
+        <span class="tag-type">官方</span>Reference · Observability（Micrometer 指标埋点）
+        <span class="src">docs.spring.io · 参考文档</span>
+      </a>
+      <a href="https://docs.spring.io/spring-ai/reference/1.0/api/testing.html" target="_blank">
+        <span class="tag-type">官方</span>Reference · AI Model Evaluation（评估与测试工具）
+        <span class="src">docs.spring.io · 参考文档</span>
+      </a>
+      <a href="https://github.com/spring-projects/spring-ai-examples" target="_blank">
+        <span class="tag-type">官方</span>Spring AI Examples 仓库（综合示例，练完可照抄架构）
+        <span class="src">github.com · 官方示例</span>
+      </a>
+    </div>
+    <div class="bili-title">📺 今日 B站视频（挑 1 个看）</div>
+    <div class="bili">
+      <a href="https://www.bilibili.com/video/BV1GfyGBqEm6/" target="_blank">
+        <span class="tag-bili">B站</span>最全最细课程 → P78 指标监控 / P79 agent介绍 / P80 评估优化器模式
+        <span class="src">BV1GfyGBqEm6 · 第78-80集</span>
+      </a>
+      <a href="https://www.bilibili.com/video/BV1vmHzzgETj/" target="_blank">
+        <span class="tag-bili">B站</span>Spring AI Alibaba 实战 → P43-P53 电商智能客服项目（RAG+Tools+MCP 综合）
+        <span class="src">BV1vmHzzgETj · 第43-53集</span>
+      </a>
+    </div>
+    <div class="tip">💡 生产级 AI 应用 = 功能 + 可观测 + 评估，三者缺一不可。学完可顺带看 Spring AI 2.0 新特性。</div>
+  </div>
+
+  <footer>
+    🐺 拉布为你整理 · 图文链接均经核实（官方文档稳定版基址 /reference/1.0/）；B站视频为 2025-2026 年真实教程并标注分P。<br>
+    进度自动保存在本机浏览器，关掉也不丢。
+    <br><span class="reset" onclick="resetAll()">重置进度</span>
+  </footer>
+</div>
+
+<script>
+  const KEY='springai_roadmap_v1';
+  function load(){
+    try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}
+  }
+  function save(o){localStorage.setItem(KEY,JSON.stringify(o));}
+  function toggle(d){
+    const o=load();
+    o[d]=!o[d];
+    save(o);
+    render();
+  }
+  function resetAll(){
+    if(confirm('确定要清空全部学习进度吗？')){localStorage.removeItem(KEY);render();}
+  }
+  function render(){
+    const o=load();
+    let done=0;
+    document.querySelectorAll('.day').forEach(el=>{
+      const d=el.getAttribute('data-day');
+      if(o[d]){el.classList.add('done');done++;}
+      else{el.classList.remove('done');}
+    });
+    const total=document.querySelectorAll('.day').length;
+    document.getElementById('barFill').style.width=(done/total*100)+'%';
+    document.getElementById('barText').textContent=done+' / '+total;
+  }
+  render();
+</script>
+</body>
+</html>
